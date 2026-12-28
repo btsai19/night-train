@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>末班車，回林口｜Brandon</title>
+<meta name="description" content="從象山看台北 101，走過信義區的招牌，搭末班車過淡水河回林口。路上的招牌是 Brandon 做的網站。">
+<meta name="theme-color" content="#0a1030">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="city" aria-hidden="true"></canvas>
+<div class="scrim"></div>
+
+<header>
+  <span class="brand">Brandon</span>
+  <div class="right">
+    <time id="clock">23:08</time>
+    <button type="button" class="btn" data-works>作品</button>
+  </div>
+</header>
+
+<main>
+  <section id="hero">
+    <h1>末班車，<br>回林口。</h1>
+    <p>往下捲，從象山一路搭回家。</p>
+  </section>
+
+  <div id="signs"></div>
+  <div class="tag" id="tag101"><div><b>台北 101</b><span id="day"></span></div></div>
+  <div class="tag" id="tagHome"><div><b>有留燈</b></div></div>
+
+  <section id="final">
+    <h2>到家了。</h2>
+    <p>從這裡望回去，整個台北都還亮著。</p>
+    <div class="acts">
+      <button type="button" class="btn solid" data-works>看我的作品</button>
+      <button type="button" class="btn" id="again">再搭一次</button>
+    </div>
+  </section>
+
+  <div class="foot">
+    <p id="line"></p>
+    <div id="plate">
+      <strong id="code">R02</strong>
+      <div><b id="zh">象山</b><span id="en" lang="en">Xiangshan</span></div>
+    </div>
+  </div>
+</main>
+
+<nav id="route" aria-label="路線"><div class="rail"></div><div id="dot"></div></nav>
+
+<dialog id="works" aria-labelledby="wt">
+  <div class="sheet">
+    <div class="top"><h2 id="wt">作品</h2><button type="button" class="btn" id="close">關閉</button></div>
+    <ul id="workList"></ul>
+  </div>
+</dialog>
+
+<p class="fallback">這個瀏覽器不支援 WebGL2，看不到 3D 夜景。作品清單一樣可以打開。</p>
+<div id="scroller"></div>
+<script src="app.js"></script>
+</body>
+</html>
