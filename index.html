@@ -4,42 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>末班車，回林口｜Brandon</title>
-<meta name="description" content="從象山看台北 101，走過信義區的招牌，搭末班車過淡水河回林口。路上的招牌是 Brandon 做的網站。">
+<meta name="description" content="從象山看台北 101，經過威秀和自由廣場，搭末班車過淡水河回林口。路上可以轉頭看、刷卡進站、蓋八個章。">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a1030">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <canvas id="city" aria-hidden="true"></canvas>
+<div id="warm"></div>
 <div class="scrim"></div>
 
 <header>
   <span class="brand">Brandon</span>
   <div class="right">
+    <button type="button" class="tool" id="bSound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><span>開聲音</span></button>
+    <button type="button" class="tool" id="bMood"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h9.5a4 4 0 0 0 .6-7.95A5.8 5.8 0 0 0 6 11.6 3.5 3.5 0 0 0 7 18.5z"/><path d="M16 4.2a4.6 4.6 0 0 0 4.6 5.6"/></svg><span>換天氣</span></button>
+    <button type="button" class="tool" id="bBook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 13.5c.6-1.6-.9-3-.9-5a3.7 3.7 0 0 1 7.4 0c0 2-1.5 3.4-.9 5h3.4a1.8 1.8 0 0 1 1.8 1.8V17H4v-1.700a1.800 1.800 0 0 1 1.800-1.800z"/><path d="M5 20.500h14"/></svg><span>集章</span><b id="nBook">0/8</b></button>
     <time id="clock">23:08</time>
-    <button type="button" class="btn" data-works>作品</button>
   </div>
 </header>
 
 <main>
   <section id="hero">
     <h1>末班車，<br>回林口。</h1>
-    <p>往下捲，從象山一路搭回家。</p>
+    <p><span id="hi"></span>往下捲，從象山一路搭回家。<br><span id="look"></span></p>
   </section>
 
-  <div id="signs"></div>
   <div class="tag" id="tag101"><div><b>台北 101</b><span id="day"></span></div></div>
-  <div class="tag" id="tagHome"><div><b>有留燈</b></div></div>
+  <div class="tag" id="tagHome"><div><b>家</b></div></div>
 
   <section id="final">
     <h2>到家了。</h2>
     <p>從這裡望回去，整個台北都還亮著。</p>
     <div class="acts">
-      <button type="button" class="btn solid" data-works>看我的作品</button>
-      <button type="button" class="btn" id="again">再搭一次</button>
+      <button type="button" class="btn solid" id="again">再搭一次</button>
     </div>
   </section>
 
@@ -54,15 +56,28 @@
 
 <nav id="route" aria-label="路線"><div class="rail"></div><div id="dot"></div></nav>
 
-<dialog id="works" aria-labelledby="wt">
-  <div class="sheet">
-    <div class="top"><h2 id="wt">作品</h2><button type="button" class="btn" id="close">關閉</button></div>
-    <ul id="workList"></ul>
-  </div>
+<button type="button" class="btn solid" id="act"></button>
+<div id="note" role="status"><span></span><button type="button" hidden></button></div>
+<canvas id="slam" width="480" height="480" aria-hidden="true"></canvas>
+
+<dialog id="mood" aria-labelledby="moodT">
+  <header><h2 id="moodT">今天的樣子</h2><button type="button" data-close>關閉</button></header>
+  <div class="row" role="group" aria-label="時間"><h3>時間</h3><div><button type="button" data-k="tod" data-v="auto">照現在</button><button type="button" data-k="tod" data-v="dusk">傍晚</button><button type="button" data-k="tod" data-v="night">深夜</button><button type="button" data-k="tod" data-v="dawn">清晨</button></div></div>
+  <div class="row" role="group" aria-label="天氣"><h3>天氣</h3><div><button type="button" data-k="wx" data-v="auto">照林口現在</button><button type="button" data-k="wx" data-v="clear">晴</button><button type="button" data-k="wx" data-v="rain">下雨</button><button type="button" data-k="wx" data-v="fog">起霧</button></div></div>
+  <div class="row" role="group" aria-label="節日"><h3>節日</h3><div><button type="button" data-k="fest" data-v="auto">照今天</button><button type="button" data-k="fest" data-v="nye">跨年</button><button type="button" data-k="fest" data-v="cny">過年</button><button type="button" data-k="fest" data-v="moon">中秋</button><button type="button" data-k="fest" data-v="none">平常日</button></div></div>
+  <p class="small"><span id="wxNow"></span> 天氣資料來自 <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p>
 </dialog>
 
-<p class="fallback">這個瀏覽器不支援 WebGL2，看不到 3D 夜景。作品清單一樣可以打開。</p>
+<dialog id="book" aria-labelledby="bookT">
+  <header><h2 id="bookT">集章本</h2><button type="button" data-close>關閉</button></header>
+  <p id="bookSay"></p>
+  <div id="prize" hidden><img id="ticket" alt="象山到林口的紀念車票，上面蓋滿八個章"><a class="btn solid" id="saveT" download="night-train-ticket.png">存下車票</a></div>
+  <ul id="grid"></ul>
+  <button type="button" id="wipe" hidden>清掉重蓋</button>
+</dialog>
+
+<p class="fallback">這個瀏覽器不支援 WebGL2，看不到 3D 夜景。換新一點的瀏覽器就能看。</p>
 <div id="scroller"></div>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
