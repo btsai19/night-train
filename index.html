@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>末班車，回林口｜Brandon</title>
-<meta name="description" content="從市政府站出來看台北 101，經過威秀和自由廣場，搭末班車過淡水河回林口。路上可以自己開機捷、蓋十個章，到頂樓放煙火。">
+<meta name="description" content="從市政府站出來看台北 101，經過威秀和自由廣場，搭末班車過淡水河回林口。路上可以自己開機捷、夾娃娃、蓋十個章，到頂樓放煙火。">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a1030">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <canvas id="city" aria-hidden="true"></canvas>
@@ -67,20 +67,28 @@
   <button type="button" id="dQuit">不開了</button>
   <div class="dash">
     <div class="dnext"><strong id="dCode">A2</strong><div><b id="dZh">三重</b><span id="dDist"></span></div></div>
-    <button type="button" class="btn solid" id="dPad">按住加速</button>
+    <button type="button" class="btn solid" id="dPad">煞車</button>
     <div class="dspeed"><b id="dV">0</b><span>公里</span></div>
-    <div class="dline" aria-hidden="true"><i></i><em id="dMark"></em></div>
+    <div id="dGauge" aria-hidden="true"><i></i><b></b><em id="dMark"></em></div>
   </div>
 </div>
 <div id="fade" aria-hidden="true"></div>
 
 <dialog id="score" aria-labelledby="scoreT">
   <h2 id="scoreT">開到林口了</h2>
-  <p class="sum">三站加起來差 <b id="sSum">0</b> 公分</p>
+  <p class="sum">拿到 <b id="sSum">0</b> 顆星，滿分 9 顆</p>
   <p id="sRank"></p>
   <ul id="sList"></ul>
   <p class="small" id="sBest"></p>
   <div class="acts"><button type="button" class="btn solid" id="sAgain">再開一次</button><a class="btn" id="saveS" download="night-train-score.png">存下成績</a><button type="button" class="btn" id="sOff">下車回家</button></div>
+</dialog>
+
+<dialog id="claw" aria-labelledby="clawT">
+  <header><h2 id="clawT">夾娃娃</h2><button type="button" data-close>關閉</button></header>
+  <canvas id="clawV" width="720" height="800" role="img" aria-label="夾娃娃機"></canvas>
+  <p id="clawSay" role="status"></p>
+  <div class="keys"><button type="button" class="btn" id="clawL" aria-label="往左"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="btn" id="clawR" aria-label="往右"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="btn solid" id="clawGo">夾</button></div>
+  <ul id="clawRow"></ul>
 </dialog>
 
 <dialog id="mood" aria-labelledby="moodT">
@@ -101,6 +109,6 @@
 
 <p class="fallback">這個瀏覽器不支援 WebGL2，看不到 3D 夜景。換新一點的瀏覽器就能看。</p>
 <div id="scroller"></div>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

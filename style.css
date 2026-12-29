@@ -55,7 +55,7 @@ h1,#final h2{font-weight:800;font-size:clamp(50px,7.6vw,124px);line-height:1.12;
 
 /* 路線圖 */
 #route{--pos:0;position:fixed;z-index:3;right:var(--pad);top:50%;height:min(54vh,470px);width:120px;transform:translateY(-50%)}
-#route .rail{position:absolute;right:9px;top:0;bottom:0;width:6px;border-radius:3px;background:linear-gradient(#0070bd 0 9%,#e3002c 9% 27%,#2a7de1 27% 63%,#ffc46b 63%);box-shadow:0 0 0 2px rgba(6,10,34,.35)}
+#route .rail{position:absolute;right:9px;top:0;bottom:0;width:6px;border-radius:3px;background:linear-gradient(#0070bd 0 8%,#e3002c 8% 33%,#2a7de1 33% 66%,#ffc46b 66%);box-shadow:0 0 0 2px rgba(6,10,34,.35)}
 #route button{position:absolute;right:0;top:calc(var(--p)*100%);transform:translateY(-50%);height:44px;display:flex;flex-direction:row-reverse;align-items:center;gap:14px;font-size:15px;font-weight:500;color:var(--soft);white-space:nowrap;text-shadow:0 0 8px #060a22,0 0 3px #060a22}
 #route button i{width:24px;height:24px;display:grid;place-items:center}
 #route button i::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--night);box-shadow:inset 0 0 0 3px #fff}
@@ -171,9 +171,13 @@ html.driving{overflow:hidden;touch-action:none;cursor:default;scrollbar-gutter:s
 .dspeed{text-align:right;white-space:nowrap}
 .dspeed b{font-size:52px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .dspeed span{margin-left:8px;font-size:17px;font-weight:500;color:var(--soft)}
-.dline{position:absolute;left:0;right:0;top:-5px;height:5px}
-.dline i{position:absolute;left:90.909%;top:-11px;width:6px;height:27px;margin-left:-3px;background:#ffbd14}
-.dline em{position:absolute;left:0;top:-7px;width:34px;height:19px;margin-left:-34px;border-radius:4px 10px 4px 4px;background:#fff;box-shadow:0 2px 10px rgba(4,7,26,.6)}
+#dPad.now{background:#fff;box-shadow:0 0 0 8px rgba(255,196,107,.55);transform:scale(1.04)}
+#dGauge{position:relative;order:-1;grid-column:1/-1;height:24px;margin-bottom:18px;border-radius:8px;background:#26315e;opacity:.45;transition:opacity .3s}
+#dGauge.near{opacity:1}
+#dGauge i,#dGauge b{position:absolute;top:0;bottom:0;background:#a8781c}
+#dGauge i{left:72%;width:16%}
+#dGauge b{left:76.8%;width:6.4%;background:#ffcb45}
+#dGauge em{position:absolute;top:-7px;bottom:-7px;left:0;width:8px;margin-left:-4px;border-radius:4px;background:#fff;box-shadow:0 0 0 3px #0d1433}
 #score{left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
 #score::backdrop{background:rgba(6,10,32,.55)}
 .sum{margin-top:10px;font-size:19px;font-weight:700}
@@ -193,9 +197,38 @@ html.driving{overflow:hidden;touch-action:none;cursor:default;scrollbar-gutter:s
 #charge.full{border-color:#ff4b6e;box-shadow:0 0 30px 6px rgba(255,75,110,.6)}
 @media (max-width:759px){
   .dash{grid-template-columns:1fr auto;gap:14px 12px;padding-top:22px}
-  #dPad{grid-column:1/-1;grid-row:2;width:100%;min-height:84px}
+  #dPad{grid-column:1/-1;grid-row:3;width:100%;min-height:84px}
   .dnext b{font-size:21px}.dnext span{font-size:16px}
   .dspeed b{font-size:40px}
   #score .btn{flex:1 1 40%}
   .sum{font-size:17px;white-space:nowrap}.sum b{font-size:50px}
 }
+
+/* 到站先停一下 */
+@media (pointer:coarse){html.halt{overflow:hidden}}
+
+/* 夾娃娃 */
+#claw{left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 16px);padding:12px 18px 16px}
+#claw::backdrop{background:rgba(6,10,32,.6)}
+#claw header{margin-bottom:4px}
+#clawV{display:block;margin:0 auto;width:min(100%,max(210px,calc((100dvh - 262px)*.9)));aspect-ratio:9/10;border-radius:12px;touch-action:none;cursor:ew-resize}
+#clawSay{min-height:27px;margin-top:8px;font-size:17px;font-weight:700;line-height:1.5;text-align:center}
+.keys{display:grid;grid-template-columns:68px 68px 1fr;gap:10px;margin-top:8px}
+#claw .keys .btn{display:grid;place-items:center;min-height:60px;padding:0;color:#121830;touch-action:none;-webkit-touch-callout:none}
+#claw .keys .btn:not(.solid){background:#e6eaf4;box-shadow:none}
+#claw .keys .btn:not(.solid):active{background:#c8d1e6}
+#claw .keys .solid{font-size:24px;font-weight:800;touch-action:manipulation}
+#claw .keys .solid:active{background:#ffdba3}
+#claw svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#clawRow{list-style:none;display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:12px}
+#clawRow canvas{display:block;width:100%;height:auto}
+@media (max-height:520px) and (min-width:560px){
+  #claw{width:min(620px,calc(100vw - 24px))}
+  #claw[open]{display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-content:center}
+  #clawV{grid-row:1/5;width:auto;height:min(330px,calc(100dvh - 48px))}
+  #clawRow{grid-template-columns:repeat(8,1fr);gap:3px}
+}
+.toy{position:fixed;z-index:2;left:0;top:0;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.toy.on{opacity:1;visibility:visible}
+.toy canvas{display:block;width:100%;height:100%;transform-origin:50% 92%;filter:brightness(.9)}
+.driving .toy{display:none}
