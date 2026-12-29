@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>末班車，回林口｜Brandon</title>
-<meta name="description" content="從象山看台北 101，經過威秀和自由廣場，搭末班車過淡水河回林口。路上可以轉頭看、刷卡進站、蓋八個章。">
+<meta name="description" content="從市政府站出來看台北 101，經過威秀和自由廣場，搭末班車過淡水河回林口。路上可以自己開機捷、蓋十個章，到頂樓放煙火。">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a1030">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <canvas id="city" aria-hidden="true"></canvas>
@@ -23,7 +23,7 @@
   <div class="right">
     <button type="button" class="tool" id="bSound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><span>開聲音</span></button>
     <button type="button" class="tool" id="bMood"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h9.5a4 4 0 0 0 .6-7.95A5.8 5.8 0 0 0 6 11.6 3.5 3.5 0 0 0 7 18.5z"/><path d="M16 4.2a4.6 4.6 0 0 0 4.6 5.6"/></svg><span>換天氣</span></button>
-    <button type="button" class="tool" id="bBook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 13.5c.6-1.6-.9-3-.9-5a3.7 3.7 0 0 1 7.4 0c0 2-1.5 3.4-.9 5h3.4a1.8 1.8 0 0 1 1.8 1.8V17H4v-1.700a1.800 1.800 0 0 1 1.800-1.800z"/><path d="M5 20.500h14"/></svg><span>集章</span><b id="nBook">0/8</b></button>
+    <button type="button" class="tool" id="bBook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 13.5c.6-1.6-.9-3-.9-5a3.7 3.7 0 0 1 7.4 0c0 2-1.5 3.4-.9 5h3.4a1.8 1.8 0 0 1 1.8 1.8V17H4v-1.700a1.800 1.800 0 0 1 1.800-1.800z"/><path d="M5 20.500h14"/></svg><span>集章</span><b id="nBook">0/10</b></button>
     <time id="clock">23:08</time>
   </div>
 </header>
@@ -31,7 +31,7 @@
 <main>
   <section id="hero">
     <h1>末班車，<br>回林口。</h1>
-    <p><span id="hi"></span>往下捲，從象山一路搭回家。<br><span id="look"></span></p>
+    <p><span id="hi"></span>往下捲，從市政府站一路搭回家。<br><span id="look"></span></p>
   </section>
 
   <div class="tag" id="tag101"><div><b>台北 101</b><span id="day"></span></div></div>
@@ -39,7 +39,8 @@
 
   <section id="final">
     <h2>到家了。</h2>
-    <p>從這裡望回去，整個台北都還亮著。</p>
+    <p id="finSay">從這裡望回去，整個台北都還亮著。</p>
+    <p id="fwHint"></p>
     <div class="acts">
       <button type="button" class="btn solid" id="again">再搭一次</button>
     </div>
@@ -48,8 +49,8 @@
   <div class="foot">
     <p id="line"></p>
     <div id="plate">
-      <strong id="code">R02</strong>
-      <div><b id="zh">象山</b><span id="en" lang="en">Xiangshan</span></div>
+      <strong id="code">BL18</strong>
+      <div><b id="zh">市政府</b><span id="en" lang="en">Taipei City Hall</span></div>
     </div>
   </div>
 </main>
@@ -59,6 +60,28 @@
 <button type="button" class="btn solid" id="act"></button>
 <div id="note" role="status"><span></span><button type="button" hidden></button></div>
 <canvas id="slam" width="480" height="480" aria-hidden="true"></canvas>
+
+<div id="charge" aria-hidden="true"></div>
+<div id="drive" hidden>
+  <div id="dSay" role="status"></div>
+  <button type="button" id="dQuit">不開了</button>
+  <div class="dash">
+    <div class="dnext"><strong id="dCode">A2</strong><div><b id="dZh">三重</b><span id="dDist"></span></div></div>
+    <button type="button" class="btn solid" id="dPad">按住加速</button>
+    <div class="dspeed"><b id="dV">0</b><span>公里</span></div>
+    <div class="dline" aria-hidden="true"><i></i><em id="dMark"></em></div>
+  </div>
+</div>
+<div id="fade" aria-hidden="true"></div>
+
+<dialog id="score" aria-labelledby="scoreT">
+  <h2 id="scoreT">開到林口了</h2>
+  <p class="sum">三站加起來差 <b id="sSum">0</b> 公分</p>
+  <p id="sRank"></p>
+  <ul id="sList"></ul>
+  <p class="small" id="sBest"></p>
+  <div class="acts"><button type="button" class="btn solid" id="sAgain">再開一次</button><a class="btn" id="saveS" download="night-train-score.png">存下成績</a><button type="button" class="btn" id="sOff">下車回家</button></div>
+</dialog>
 
 <dialog id="mood" aria-labelledby="moodT">
   <header><h2 id="moodT">今天的樣子</h2><button type="button" data-close>關閉</button></header>
@@ -71,13 +94,13 @@
 <dialog id="book" aria-labelledby="bookT">
   <header><h2 id="bookT">集章本</h2><button type="button" data-close>關閉</button></header>
   <p id="bookSay"></p>
-  <div id="prize" hidden><img id="ticket" alt="象山到林口的紀念車票，上面蓋滿八個章"><a class="btn solid" id="saveT" download="night-train-ticket.png">存下車票</a></div>
+  <div id="prize" hidden><img id="ticket" alt="市政府到林口的紀念車票，上面蓋滿十個章"><a class="btn solid" id="saveT" download="night-train-ticket.png">存下車票</a></div>
   <ul id="grid"></ul>
   <button type="button" id="wipe" hidden>清掉重蓋</button>
 </dialog>
 
 <p class="fallback">這個瀏覽器不支援 WebGL2，看不到 3D 夜景。換新一點的瀏覽器就能看。</p>
 <div id="scroller"></div>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
